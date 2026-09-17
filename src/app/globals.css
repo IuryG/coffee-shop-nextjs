@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Palette (extracted from the reference site) ---- */
+  --color-brown: #49291c;
+  --color-brown-deep: #381a0e;
+  --color-cream: #fee8b4;
+  --color-gold: #f9bd03;
+  --color-sand: #f8f5f1;
+
+  /* ---- Typography ---- */
+  --font-display: var(--font-boldonse), "Boldonse", ui-sans-serif, sans-serif;
+  --font-heading: var(--font-ui), "Oswald", ui-sans-serif, sans-serif;
+  --font-body: var(--font-cabin), "Cabin Condensed", ui-sans-serif, sans-serif;
+
+  /* ---- Breakpoints mirrored from the reference site ---- */
+  --breakpoint-*: initial;
+  --breakpoint-tb: 810px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-dt: 1440px;
+}
+
+@layer base {
+  /*
+   * Single zoom control for the whole page.
+   * Every size in the design is authored in `rem`, so this one percentage
+   * scales type, spacing, section heights and image caps together — the
+   * proportions never change. 100% is the reference site's original scale;
+   * lower it to zoom out, raise it to zoom in.
+   * Touch targets are pinned in px so they never drop below 44px.
+   */
+  html {
+    font-size: 80%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-brown);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-brown);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /*
+   * Boldonse section heading: the reference's 24 / 36 / 48px steps.
+   *
+   * The leading is NOT the reference's (1.8 / 1.5 / 1.7). Boldonse puts an
+   * accented cap at 1.565em above the baseline — 0.375em higher than a plain
+   * cap — so the original English leading let "Á" and "É" from one line crash
+   * into the line above once the copy became Portuguese. 1.9 clears the worst
+   * real pair here (accent under a comma: 1.565 + 0.175) with room to spare.
+   */
+  .type-heading {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.9;
+    letter-spacing: 0;
+  }
+
+  @media (width >= 810px) {
+    .type-heading {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (width >= 1440px) {
+    .type-heading {
+      font-size: 3rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
