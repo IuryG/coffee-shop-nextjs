@@ -10,6 +10,7 @@ import {
   useScroll,
 } from "motion/react";
 import { PillButton } from "@/components/ui/PillButton";
+import { SiteNotice } from "@/components/ui/SiteNotice";
 import { EASE_OUT } from "@/lib/motion";
 import { nav } from "@/lib/content";
 
@@ -40,6 +41,9 @@ export function Navbar() {
       }
       transition={{ duration: reduceMotion ? 0 : 0.4, ease: EASE_OUT }}
     >
+      {/* O aviso de portfólio mora dentro da barra: some com ela ao rolar, em
+          vez de ficar cobrindo o conteúdo o resto da página inteira. */}
+      <SiteNotice />
       <div className="px-5 py-4 tb:px-10 tb:py-6 dt:px-20">
         <div className="mx-auto flex w-full max-w-[75rem] items-center justify-between gap-4">
           <a href="#top" className="flex shrink-0 items-center" aria-label="Coffee — início">
