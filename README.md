@@ -4,6 +4,10 @@ Peça de portfólio: recriação em Next.js do template Framer
 <https://incomplete-project-791847.framer.app>, com fidelidade visual e de
 interação ao original (desktop e mobile) e conteúdo em português do Brasil.
 
+**No ar:** https://coffee-shop-six-olive.vercel.app
+
+![Coffee](docs/captura.jpg)
+
 ```bash
 npm install
 npm run dev     # http://localhost:3000
